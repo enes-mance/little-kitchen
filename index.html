@@ -16,28 +16,36 @@
 :root{--ink:#4A3426;--muted:#9A7B64;--accent:#EE7B5C;--accentD:#C95C42;--green:#5BAA76;--greenD:#3E7F55;--teal:#4BA3A0;--cell:46px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overscroll-behavior:none}
-body{display:flex;justify-content:center;overflow:hidden;touch-action:none;background:radial-gradient(120% 60% at 15% 0%,#FFE0C2 0%,transparent 60%),radial-gradient(90% 50% at 100% 100%,#FFE6CF 0%,transparent 60%),#FFF1DE}
-button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+/* the floor: soft checkered tiles */
+body{display:flex;justify-content:center;overflow:hidden;touch-action:none;background:radial-gradient(120% 70% at 50% 100%,rgba(255,255,255,.55),transparent 70%),conic-gradient(#FFE9CF 25%,#FBD9B5 0 50%,#FFE9CF 0 75%,#FBD9B5 0) 0 0/44px 44px,#FFE9CF}
+/* the sky scene behind the header and customers; its height is set in layout() to end just under the order cards */
+#scene{position:fixed;left:0;right:0;top:0;height:var(--sceneH,230px);background:url(img/art/scene.svg) center bottom/cover no-repeat;pointer-events:none;z-index:0}
+/* striped café awning with a scalloped edge along the bottom of the scene */
+#scene::after{content:"";position:absolute;left:0;right:0;bottom:-24px;height:30px;background:repeating-linear-gradient(90deg,#F2545B 0 26px,#FFFFFF 26px 52px);filter:drop-shadow(0 4px 3px rgba(120,40,30,.25));-webkit-mask:linear-gradient(#000 0 0) top/100% 16px no-repeat,radial-gradient(circle at 13px 16px,#000 12.5px,transparent 13px) 0 0/26px 30px repeat-x;mask:linear-gradient(#000 0 0) top/100% 16px no-repeat,radial-gradient(circle at 13px 16px,#000 12.5px,transparent 13px) 0 0/26px 30px repeat-x}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 img{-webkit-user-drag:none;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px)}
+#app{position:relative;z-index:1;width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px)}
 
 header{display:flex;align-items:center;gap:8px}
-.lvl{width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#F59878,#DD6447);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex:none;box-shadow:0 3px 0 #B4503A,inset 0 2px 0 rgba(255,255,255,.35)}
+/* chunky white text with a dark outline, for numbers sitting on the bright sky */
+.lvl,.xplabel{paint-order:stroke fill;-webkit-text-stroke:3px rgba(20,60,120,.55)}
+.lvl{width:44px;height:44px;border-radius:14px;background:linear-gradient(180deg,#5FC0FF,#2D7FEA);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none;border:3px solid #fff;box-shadow:0 3px 0 #1E5BB8,0 6px 10px rgba(20,60,120,.3),inset 0 3px 0 rgba(255,255,255,.4);transform:rotate(-4deg)}
 .xpwrap{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
-.xplabel{font-size:12px;color:var(--muted);font-weight:700}
-.xpbar{height:11px;background:#EBD6B9;border-radius:8px;overflow:hidden;box-shadow:inset 0 2px 2px rgba(120,80,40,.15)}
-.xpbar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(180deg,#FFD271,#F2A43B);transition:transform .5s cubic-bezier(.2,.8,.3,1);box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
-.pill{background:linear-gradient(180deg,#fff,#FFF6EA);border-radius:22px;padding:5px 11px 5px 5px;font-weight:900;font-size:15px;box-shadow:0 3px 0 #E5CDAE;flex:none;display:flex;gap:4px;align-items:center}
+.xplabel{font-size:12.5px;color:#fff;font-weight:900;letter-spacing:.02em}
+.xpbar{height:13px;background:rgba(255,255,255,.55);border:2px solid #fff;border-radius:9px;overflow:hidden;box-shadow:0 2px 0 rgba(20,60,120,.25)}
+.xpbar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(180deg,#FFE25C,#FFA21F);transition:transform .5s cubic-bezier(.2,.8,.3,1);box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+.pill{background:#fff;border-radius:22px;padding:4px 12px 4px 4px;font-weight:900;font-size:16px;color:#4A3426;border:2px solid #fff;box-shadow:0 3px 0 rgba(20,60,120,.3),inset 0 -3px 0 #E8EEF5;flex:none;display:flex;gap:4px;align-items:center}
 .pill img{width:26px;height:26px}
-.rbtn{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#fff,#FFF6EA);box-shadow:0 3px 0 #E5CDAE;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px}
-.rbtn img{width:26px;height:26px}
-.rbtn:active,.sq:active{transform:translateY(2px);box-shadow:0 1px 0 #E5CDAE}
+/* glossy blue buttons */
+.rbtn,.sq{background:linear-gradient(180deg,#6CCBFF 0%,#3B95F5 55%,#2D7FEA 100%);border:2.5px solid #fff;box-shadow:0 3px 0 #1E5BB8,0 6px 10px rgba(20,60,120,.25),inset 0 3px 0 rgba(255,255,255,.45)}
+.rbtn{width:40px;height:40px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px}
+.rbtn img{width:26px;height:26px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.2))}
+.rbtn:active,.sq:active{transform:translateY(2px);box-shadow:0 1px 0 #1E5BB8,inset 0 3px 0 rgba(255,255,255,.45)}
 
 /* Order cards: a sliding row of wide cards. Two fit on screen; swipe sideways to see the third, which peeks in at the edge. */
 #orders{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x;scrollbar-width:none;margin:-4px -10px -6px;padding:4px 10px 8px;scroll-padding:0 10px}
 #orders::-webkit-scrollbar{display:none}
-.order{flex:0 0 calc(46% - 4px);scroll-snap-align:start;position:relative;display:flex;align-items:stretch;height:94px;padding:0;text-align:left;overflow:hidden;background:linear-gradient(180deg,#fff,#FFF7EC);border-radius:20px;box-shadow:0 3px 0 #E5CDAE,0 8px 18px rgba(140,90,40,.10);border:2px solid transparent}
+.order{flex:0 0 calc(46% - 4px);scroll-snap-align:start;position:relative;display:flex;align-items:stretch;height:94px;padding:0;text-align:left;overflow:hidden;background:linear-gradient(180deg,#fff 62%,#FFF0DA 62%);border-radius:20px;box-shadow:0 3px 0 rgba(20,60,120,.3),0 8px 16px rgba(20,60,120,.18);border:2.5px solid #fff}
 .order.ready{border-color:var(--green);box-shadow:0 3px 0 var(--greenD),0 8px 18px rgba(60,130,80,.18)}
 .order.dropok{border-color:var(--green);background:#EAF7EC}
 /* the customer stands at the card's left edge, cut off at the waist like behind a counter; the card's edge keeps them inside */
@@ -60,11 +68,12 @@ header{display:flex;align-items:center;gap:8px}
 .order.ready .srv{display:block}
 
 #boardWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-#board{position:relative;display:grid;grid-template-columns:repeat(7,var(--cell));grid-auto-rows:var(--cell);gap:5px;padding:8px;background:linear-gradient(180deg,#DDAA78,#C68B58);border-radius:22px;touch-action:none;box-shadow:0 6px 0 #9C683D,0 14px 28px rgba(120,70,30,.28),inset 0 2px 0 rgba(255,255,255,.35)}
-.cell{position:relative;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FAEDD8,#F0D9B8);box-shadow:inset 0 -3px 0 rgba(150,100,50,.18),inset 0 2px 0 rgba(255,255,255,.75)}
+/* the board: a light sky-blue tray with a white rim and a bright orange frame */
+#board{position:relative;display:grid;grid-template-columns:repeat(7,var(--cell));grid-auto-rows:var(--cell);gap:5px;padding:8px;background:linear-gradient(180deg,#CFE6F7,#B9D9F1);border-radius:20px;touch-action:none;box-shadow:inset 0 3px 6px rgba(40,90,140,.18),0 0 0 4px #FFFFFF,0 0 0 11px #FF9F43,0 6px 0 11px #E9782B,0 18px 28px 10px rgba(30,70,110,.28)}
+.cell{position:relative;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFFFFF,#EEF6FC);box-shadow:inset 0 -3px 0 rgba(60,110,160,.16),0 1px 0 rgba(255,255,255,.6)}
 .cell .im{position:relative;z-index:1;width:84%;height:84%;object-fit:contain;will-change:transform;visibility:hidden}
 .cell.has .im{visibility:visible}
-.cell.has:not(.crate)::before{content:"";position:absolute;left:22%;right:22%;bottom:8%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(100,55,20,.28),transparent)}
+.cell.has:not(.crate)::before{content:"";position:absolute;left:22%;right:22%;bottom:8%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,70,110,.25),transparent)}
 .badge{position:absolute;z-index:3;left:2px;top:2px;font-size:8.5px;font-weight:900;color:#fff;background:var(--gc,var(--accent));border-radius:7px;padding:1px 4px;display:none;line-height:1.3}
 .gen .badge,.gift .badge,.done .badge{display:block}
 .gen{--gc:#EE7B5C;background:linear-gradient(180deg,#fff,#FFEEDD);box-shadow:inset 0 0 0 2.5px var(--gc),inset 0 -4px 0 rgba(0,0,0,.08)}
@@ -81,16 +90,17 @@ header{display:flex;align-items:center;gap:8px}
 .cooking .ring{display:block}
 .mini{position:absolute;z-index:3;left:0;right:0;bottom:1px;display:flex;justify-content:center;gap:0}
 .mini img{width:14px;height:14px;filter:drop-shadow(0 1px 0 #fff)}
-.dish{background:radial-gradient(circle at 50% 54%,#fff 0 37%,#EFE4D4 38% 44%,transparent 45%),linear-gradient(180deg,#FAEDD8,#F0D9B8)}
+.dish{background:linear-gradient(180deg,#FFF6E6,#FFE7C4);box-shadow:inset 0 0 0 2px #FFC978,inset 0 -3px 0 rgba(200,130,40,.18)}
 .gift .im{animation:wiggle 2.6s ease-in-out infinite}
 .gift .badge{--gc:#D0457A}
 .max{background:linear-gradient(180deg,#FFF0B8,#F7D26C);box-shadow:inset 0 -3px 0 rgba(190,130,20,.3),inset 0 2px 0 rgba(255,255,255,.8)}
-.crate{background:repeating-linear-gradient(180deg,#D49B66 0 9px,#BE8350 9px 10.5px);box-shadow:inset 0 0 0 2px #A26C3C,inset 0 -3px 0 rgba(0,0,0,.15)}
-.crate .im{width:62%;height:62%;opacity:.6;filter:saturate(.55)}
+/* locked crates: taped cardboard boxes */
+.crate{background:linear-gradient(90deg,transparent 40%,rgba(255,240,205,.75) 40% 60%,transparent 60%),linear-gradient(180deg,#F2C98A,#DFA75E);box-shadow:inset 0 0 0 2px #CF934B,inset 0 -3px 0 rgba(120,70,20,.2)}
+.crate .im{width:60%;height:60%;opacity:.55;filter:saturate(.5) brightness(1.05)}
 .crate::after{content:"";position:absolute;z-index:3;right:2px;bottom:2px;width:15px;height:15px;background:url(img/art/lock.svg) center/contain no-repeat}
 .wanted:not(.crate)::after{content:"";position:absolute;z-index:3;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid #fff}
 .st.wanted::after,.gen.wanted::after{display:none}
-.sel{box-shadow:inset 0 0 0 3px #7A563F!important}
+.sel{box-shadow:inset 0 0 0 3px #3D8BFD!important}
 .lifted .im{opacity:.15}
 .hover{filter:brightness(.93)}
 .hovermerge{background:linear-gradient(180deg,#DDF3D9,#BFE6BC)!important;box-shadow:inset 0 0 0 3px var(--green)!important}
@@ -99,11 +109,11 @@ header{display:flex;align-items:center;gap:8px}
 .spark{position:fixed;left:0;top:0;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:52;will-change:transform,opacity}
 
 #bar{display:flex;gap:8px;align-items:stretch}
-.sq{width:56px;flex:none;border-radius:16px;background:linear-gradient(180deg,#fff,#FFF6EA);box-shadow:0 3px 0 #E5CDAE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:900;color:var(--muted)}
-.sq img{width:30px;height:30px}
-.sq.dropok{background:#EAF7EC;box-shadow:0 3px 0 var(--greenD),inset 0 0 0 2px var(--green)}
-#info{flex:1;min-width:0;background:linear-gradient(180deg,#fff,#FFF8EF);border-radius:16px;padding:8px 10px;display:flex;align-items:center;gap:10px;min-height:64px;box-shadow:0 3px 0 #E5CDAE}
-#info .big{flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,#FBEEDA,#F1DCBD);display:flex;align-items:center;justify-content:center}
+.sq{width:58px;flex:none;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:900;color:#fff;paint-order:stroke fill;-webkit-text-stroke:2.5px rgba(20,60,120,.5)}
+.sq img{width:30px;height:30px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.sq.dropok{background:linear-gradient(180deg,#7DD99A,#45A866);box-shadow:0 3px 0 var(--greenD)}
+#info{flex:1;min-width:0;background:linear-gradient(180deg,#FFFDF8,#FFF1DC);border:2.5px solid #fff;border-radius:18px;padding:8px 10px;display:flex;align-items:center;gap:10px;min-height:66px;box-shadow:0 3px 0 #E7C79C,0 6px 12px rgba(120,70,20,.15)}
+#info .big{flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,#EAF5FD,#D4E9F8);display:flex;align-items:center;justify-content:center}
 #info .big img{width:36px;height:36px}
 #info .txt{flex:1;min-width:0}
 #info .t1{font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -173,6 +183,7 @@ header{display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
+<div id="scene"></div>
 <div id="app">
   <header>
     <div class="lvl" id="lvl">1</div>
@@ -758,17 +769,20 @@ setInterval(()=>{
   idleT=performance.now()-3500;
 },1000);
 
+const FRAME=12; // room for the board's colored frame around its edge
 function layout(){
   const w=$('#boardWrap');
-  const c=Math.floor(Math.min((w.clientWidth-2*PAD-GAP*(COLS-1))/COLS,(w.clientHeight-2*PAD-GAP*(ROWS-1))/ROWS));
+  const c=Math.floor(Math.min((w.clientWidth-2*PAD-2*FRAME-GAP*(COLS-1))/COLS,(w.clientHeight-2*PAD-2*FRAME-GAP*(ROWS-1))/ROWS));
   CELL=Math.max(26,Math.min(c,62));document.documentElement.style.setProperty('--cell',CELL+'px');
+  // the sky scene ends just under the customer cards, where the awning hangs
+  document.documentElement.style.setProperty('--sceneH',Math.round(ordersEl.getBoundingClientRect().bottom+6)+'px');
 }
 window.addEventListener('resize',layout);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else render()});
 
 load();
 S.orders.forEach((o,k)=>{if(o.done)S.orders[k]=makeOrder()});
-placePending();layout();render();setCoins(true);
+placePending();layout();render();layout();setCoins(true);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
