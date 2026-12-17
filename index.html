@@ -34,21 +34,30 @@ header{display:flex;align-items:center;gap:8px}
 .rbtn img{width:26px;height:26px}
 .rbtn:active,.sq:active{transform:translateY(2px);box-shadow:0 1px 0 #E5CDAE}
 
-#orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.order{position:relative;background:linear-gradient(180deg,#fff,#FFFAF3);border-radius:18px;padding:7px 5px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 3px 0 #E5CDAE,0 8px 18px rgba(140,90,40,.10);border:2px solid transparent}
-.order.ready{border-color:var(--green);box-shadow:0 3px 0 var(--greenD),0 8px 18px rgba(60,130,80,.18);animation:bob 1.6s ease-in-out infinite}
+/* Order cards: a sliding row of wide cards. Two fit on screen; swipe sideways to see the third, which peeks in at the edge. */
+#orders{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x;scrollbar-width:none;margin:-4px -10px -6px;padding:4px 10px 8px;scroll-padding:0 10px}
+#orders::-webkit-scrollbar{display:none}
+.order{flex:0 0 calc(46% - 4px);scroll-snap-align:start;position:relative;display:flex;align-items:stretch;height:94px;padding:0;text-align:left;overflow:hidden;background:linear-gradient(180deg,#fff,#FFF7EC);border-radius:20px;box-shadow:0 3px 0 #E5CDAE,0 8px 18px rgba(140,90,40,.10);border:2px solid transparent}
+.order.ready{border-color:var(--green);box-shadow:0 3px 0 var(--greenD),0 8px 18px rgba(60,130,80,.18)}
 .order.dropok{border-color:var(--green);background:#EAF7EC}
-.face{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFF0E0,#FFDDBF);display:flex;align-items:center;justify-content:center}
-.face img{width:34px;height:34px}
-.want{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
-.wi{position:relative;background:linear-gradient(180deg,#FBEEDA,#F1DCBD);border-radius:9px;padding:3px;box-shadow:inset 0 -2px 0 rgba(160,110,60,.15);width:32px;height:32px}
-.wi img{width:26px;height:26px;display:block}
-.wi.ok::after,.wi.got::after{content:"✓";position:absolute;right:-5px;bottom:-5px;background:var(--green);color:#fff;font-size:9px;font-weight:900;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+/* the customer stands at the card's left edge, cut off at the waist like behind a counter; the card's edge keeps them inside */
+.cust{flex:none;width:70px;position:relative;background:radial-gradient(120% 80% at 50% 100%,#FFE1C2,transparent 70%)}
+.cust img{position:absolute;left:-4px;bottom:-2px;width:74px;height:74px}
+.order.ready .cust img{animation:bob 1.6s ease-in-out infinite}
+.ob{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:8px 8px 7px 2px}
+.want{display:flex;gap:5px}
+.wi{position:relative;flex:0 1 40px;aspect-ratio:1;max-height:40px;background:linear-gradient(180deg,#FBEEDA,#F1DCBD);border-radius:11px;box-shadow:inset 0 -2px 0 rgba(160,110,60,.15);display:flex;align-items:center;justify-content:center}
+.wi img{width:82%;height:82%;display:block}
+.wi.ok{background:linear-gradient(180deg,#F2FFF4,#D6F1DC);box-shadow:inset 0 0 0 2px var(--green)}
+.wi.ok::after,.wi.got::after{content:"✓";position:absolute;right:-3px;top:-3px;background:var(--green);color:#fff;font-size:8.5px;font-weight:900;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .wi.got img{opacity:.3}
-.rew{font-size:11.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:2px}
-.rew img{width:14px;height:14px}
-.srv{font-size:11.5px;font-weight:900;color:#fff;background:#DCC7AA;border-radius:9px;padding:3px 0;width:100%;text-align:center;box-shadow:0 2px 0 #C4AC8C}
-.order.ready .srv{background:linear-gradient(180deg,#6CC08A,#4E9E69);box-shadow:0 2px 0 var(--greenD)}
+.ofoot{display:flex;align-items:center;gap:8px;height:22px}
+.rew{font-size:12.5px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:3px}
+.rew img{width:16px;height:16px}
+.rew.xp{color:#8B6CC7}
+.srv{display:none;flex:1;text-align:center;font-size:12px;font-weight:900;color:#fff;border-radius:9px;padding:3px 0;background:linear-gradient(180deg,#6CC08A,#4E9E69);box-shadow:0 2px 0 var(--greenD)}
+.order.ready .rew{display:none}
+.order.ready .srv{display:block}
 
 #boardWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 #board{position:relative;display:grid;grid-template-columns:repeat(7,var(--cell));grid-auto-rows:var(--cell);gap:5px;padding:8px;background:linear-gradient(180deg,#DDAA78,#C68B58);border-radius:22px;touch-action:none;box-shadow:0 6px 0 #9C683D,0 14px 28px rgba(120,70,30,.28),inset 0 2px 0 rgba(255,255,255,.35)}
@@ -565,14 +574,14 @@ function renderOrders(){
     const card=ordersEl.children[k];card.dataset.k=k;
     if(card.dataset.id!=String(o.id)){
       card.dataset.id=o.id;card.getAnimations&&card.getAnimations().forEach(a=>a.cancel());
-      card.innerHTML='<div class="face"><img src="'+IM(o.face)+'" alt=""></div><div class="want">'+o.items.map(w=>'<span class="wi"><img src="'+IM(wImg(w))+'" alt=""></span>').join('')+'</div><div class="rew"><img src="img/art/coin.svg" alt="">'+o.coins+'</div><div class="srv">&nbsp;</div>';
+      card.innerHTML='<div class="cust"><img src="'+IM(o.face)+'" alt=""></div><div class="ob"><div class="want">'+o.items.map(w=>'<span class="wi"><img src="'+IM(wImg(w))+'" alt=""></span>').join('')+'</div>'
+        +'<div class="ofoot"><span class="rew"><img src="img/art/coin.svg" alt="">'+o.coins+'</span><span class="rew xp"><img src="img/star.webp" alt="">'+o.xp+'</span><span class="srv">Serve</span></div></div>';
     }
     const st=orderStatus(o);
     [...card.querySelectorAll('.wi')].forEach((w,j)=>{w.classList.toggle('got',!!o.got[j]);w.classList.toggle('ok',!o.got[j]&&st.have[j]>=0)});
-    if(st.ready&&!card.classList.contains('ready')&&!readySeen.has(o.id)){readySeen.add(o.id);later(()=>bump(card,1.08))}
+    if(st.ready&&!card.classList.contains('ready')&&!readySeen.has(o.id)){readySeen.add(o.id);later(()=>bump(card,1.04))}
     if(!st.ready)readySeen.delete(o.id);
     card.classList.toggle('ready',st.ready);
-    card.querySelector('.srv').innerHTML=st.ready?'Serve':'&nbsp;';
   });
 }
 const chip=(img,label)=>'<img src="'+IM(img)+'" alt="">'+(label||'');
@@ -658,6 +667,11 @@ function cellFromPoint(x,y){
   const cx=Math.floor((x-r.left-PAD+GAP/2)/stp),cy=Math.floor((y-r.top-PAD+GAP/2)/stp);
   return cx<0||cy<0||cx>=COLS||cy>=ROWS?-1:idx(cx,cy);
 }
+// Order cards you can drop food on: only the part of each card that's scrolled into view counts.
+function visibleCardRects(){
+  const o=ordersEl.getBoundingClientRect();
+  return[...ordersEl.children].map(x=>{const r=x.getBoundingClientRect(),left=Math.max(r.left,o.left),right=Math.min(r.right,o.right);return right-left<20?null:{left,right,top:r.top,bottom:r.bottom}});
+}
 const inR=(r,x,y)=>r&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
 function setHover(x,y){
   const A=S.board[drag.i];
@@ -677,7 +691,7 @@ boardEl.addEventListener('pointerdown',e=>{
   idleT=performance.now();
   const c=e.target.closest('.cell');if(!c||drag)return;const i=+c.dataset.i,b=S.board[i];
   if(!b){if(sel>=0){sel=-1;render()}return}
-  bRect=boardEl.getBoundingClientRect();cRects=[...ordersEl.children].map(x=>x.getBoundingClientRect());sRect=storeBtn.getBoundingClientRect();
+  bRect=boardEl.getBoundingClientRect();cRects=visibleCardRects();sRect=storeBtn.getBoundingClientRect();
   drag={i,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,moved:false,ghost:null,pid:e.pointerId,raf:0,gs:CELL*1.05,fixed:b.t==='c'};
   e.preventDefault();
 });
@@ -718,6 +732,8 @@ ordersEl.addEventListener('click',e=>{
   if(wi){const j=[...o.querySelectorAll('.wi')].indexOf(wi),w=S.orders[k]&&S.orders[k].items[j];if(w)openPeek(w);return}
   serveAll(k);
 });
+// On a computer, the mouse wheel slides the customer row (on a phone you swipe it).
+ordersEl.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ordersEl.scrollBy({left:e.deltaY,behavior:'smooth'});e.preventDefault()}},{passive:false});
 infoEl.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;if(a==='sell')sell(sel);else if(a==='empty')emptyStation(sel)});
 storeBtn.addEventListener('click',()=>{renderStore();$('#storeM').classList.add('show')});
 $('#slots').addEventListener('click',e=>{const s=e.target.closest('[data-k]');if(s){takeOut(+s.dataset.k);return}if(e.target.closest('[data-buy]'))buySlot()});
